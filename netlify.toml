@@ -1,0 +1,11 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# The workspace is a client-side app under /app. The SPA fallback is scoped to
+# /app/* on purpose so that /api/* stays free for the Netlify Server backend
+# planned in later milestones (a global /* rewrite would swallow it).
+[[redirects]]
+  from = "/app/*"
+  to = "/index.html"
+  status = 200
